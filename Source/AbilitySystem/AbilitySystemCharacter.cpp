@@ -52,6 +52,11 @@ AAbilitySystemCharacter::AAbilitySystemCharacter()
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
 }
 
+UAbilitySystemComponent* AAbilitySystemCharacter::GetAbilitySystemComponent() const
+{
+	return LabAbilitySystemComp;
+}
+
 void AAbilitySystemCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	// Set up action bindings
