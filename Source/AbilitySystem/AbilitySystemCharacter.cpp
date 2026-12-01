@@ -85,6 +85,15 @@ void AAbilitySystemCharacter::BeginPlay()
 	Super::BeginPlay();
 
 	LabAbilitySystemComp->InitAbilityActorInfo(this, this);
+
+	if (DefaultAttributesEffect)
+	{
+		LabAbilitySystemComp->ApplyGameplayEffectToSelf(DefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
+	}
+
+	UE_LOG(LogTemp, Warning, TEXT("Health: %f"), HealthSet->GetHealth());
+	UE_LOG(LogTemp, Warning, TEXT("MaxHealth: %f"), HealthSet->GetMaxHealth());
+	UE_LOG(LogTemp, Warning, TEXT("Stamina: %f"), HealthSet->GetStamina());
 }
 
 void AAbilitySystemCharacter::Move(const FInputActionValue& Value)

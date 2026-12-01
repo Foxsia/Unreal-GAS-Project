@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "GameplayEffect.h"
 #include "HealthAttributeSet.h"
 #include "AbilitySystemInterface.h"
 #include "LabAbilitySystemComponent.h"
@@ -70,6 +71,9 @@ protected:
 
 	UPROPERTY()
 	TObjectPtr<UHealthAttributeSet> HealthSet;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
+	TSubclassOf<UGameplayEffect> DefaultAttributesEffect;
 
 protected:
 
