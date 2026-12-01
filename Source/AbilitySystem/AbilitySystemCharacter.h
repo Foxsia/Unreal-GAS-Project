@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "LabAbilitySystemComponent.h"
 #include "AbilitySystemCharacter.generated.h"
 
 class USpringArmComponent;
@@ -53,6 +54,8 @@ public:
 
 	/** Constructor */
 	AAbilitySystemCharacter();	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Abilities")
+	TObjectPtr<ULabAbilitySystemComponent> LabAbilitySystemComp;
 
 protected:
 
