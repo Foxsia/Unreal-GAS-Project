@@ -79,6 +79,13 @@ void AAbilitySystemCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 	}
 }
 
+void AAbilitySystemCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+
+	LabAbilitySystemComp->InitAbilityActorInfo(this, this);
+}
+
 void AAbilitySystemCharacter::Move(const FInputActionValue& Value)
 {
 	// input is a Vector2D
