@@ -11,3 +11,13 @@ void UHealthAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute
 	}
 	Super::PreAttributeChange(Attribute, NewValue);
 }
+
+void UHealthAttributeSet::PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue)
+{
+	Super::PostAttributeChange(Attribute, OldValue, NewValue);
+
+	if (Attribute == GetHealthAttribute())
+	{
+		OnHealthChanged.Broadcast(this, OldValue, NewValue);
+	}
+}
