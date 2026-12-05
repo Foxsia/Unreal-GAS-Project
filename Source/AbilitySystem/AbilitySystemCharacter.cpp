@@ -90,6 +90,11 @@ void AAbilitySystemCharacter::BeginPlay()
 	{
 		LabAbilitySystemComp->ApplyGameplayEffectToSelf(DefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
 	}
+
+	if (HealAbilityClass)
+	{
+		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(HealAbilityClass, 1));
+	}
 }
 
 void AAbilitySystemCharacter::Move(const FInputActionValue& Value)
