@@ -3,6 +3,8 @@
 
 #include "HealthAttributeSet.h"
 #include "GameplayEffectExtension.h"
+#include "AbilitySystemCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 void UHealthAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue)
 {
@@ -20,6 +22,17 @@ void UHealthAttributeSet::PostAttributeChange(const FGameplayAttribute& Attribut
 	if (Attribute == GetHealthAttribute())
 	{
 		OnHealthChanged.Broadcast(this, OldValue, NewValue);
+	}
+
+	if (Attribute == GetMovementSpeedAttribute())
+	{
+		auto ASC = GetOwningAbilitySystemComponent();
+
+		if (ASC)
+		{
+			AAbilitySystemCharacter* Character = Cast<AAbilitySystemCharacter>(ASC->GetAvatarActor());
+			Character->GetCharacterMovement()->MaxWalkSpeed = NewValue;
+		}
 	}
 }
 

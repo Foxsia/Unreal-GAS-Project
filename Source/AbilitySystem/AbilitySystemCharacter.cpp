@@ -91,6 +91,8 @@ void AAbilitySystemCharacter::BeginPlay()
 		LabAbilitySystemComp->ApplyGameplayEffectToSelf(DefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
 	}
 
+	GetCharacterMovement()->MaxWalkSpeed = HealthSet->GetMovementSpeed();
+
 	if (HealAbilityClass)
 	{
 		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(HealAbilityClass, 1));
