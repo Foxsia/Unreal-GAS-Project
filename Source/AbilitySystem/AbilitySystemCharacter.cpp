@@ -97,6 +97,13 @@ void AAbilitySystemCharacter::BeginPlay()
 	{
 		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(HealAbilityClass, 1));
 	}
+
+	if (SpeedBoostAbilityClass)
+	{
+		LabAbilitySystemComp->GiveAbility(
+			FGameplayAbilitySpec(SpeedBoostAbilityClass, 1)
+		);
+	}
 }
 
 void AAbilitySystemCharacter::Move(const FInputActionValue& Value)

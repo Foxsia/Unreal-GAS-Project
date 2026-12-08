@@ -78,6 +78,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
 	TSubclassOf<UGameplayAbility> HealAbilityClass;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
+	TSubclassOf<UGameplayAbility> SpeedBoostAbilityClass;
+
 protected:
 
 	/** Called for movement input */
