@@ -107,6 +107,11 @@ void AAbilitySystemCharacter::BeginPlay()
 	{
 		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(DashAbilityClass, 1));
 	}
+
+	if (FireballAbilityClass)
+	{
+		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(FireballAbilityClass, 1));
+	}
 }
 
 void AAbilitySystemCharacter::Move(const FInputActionValue& Value)

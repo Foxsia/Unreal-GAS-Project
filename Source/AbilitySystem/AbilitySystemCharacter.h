@@ -84,6 +84,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
 	TSubclassOf<UGameplayAbility> DashAbilityClass;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
+	TSubclassOf<UGameplayAbility> FireballAbilityClass;
+
 protected:
 
 	/** Called for movement input */

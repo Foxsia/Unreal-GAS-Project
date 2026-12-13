@@ -1,0 +1,27 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Abilities/GameplayAbility.h"
+#include "FireballProjectile.h"
+#include "GA_Fireball.generated.h"
+
+UCLASS()
+class ABILITYSYSTEM_API UGA_Fireball : public UGameplayAbility
+{
+	GENERATED_BODY()
+	
+public:
+	UGA_Fireball();
+
+protected:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
+	TSubclassOf<AFireballProjectile> ProjectileClass;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
+	float SpawnDistance = 100.0f;
+
+public:
+	void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
+};
