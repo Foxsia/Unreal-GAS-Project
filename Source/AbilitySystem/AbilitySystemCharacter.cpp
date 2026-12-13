@@ -100,9 +100,12 @@ void AAbilitySystemCharacter::BeginPlay()
 
 	if (SpeedBoostAbilityClass)
 	{
-		LabAbilitySystemComp->GiveAbility(
-			FGameplayAbilitySpec(SpeedBoostAbilityClass, 1)
-		);
+		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(SpeedBoostAbilityClass, 1));
+	}
+
+	if (DashAbilityClass)
+	{
+		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(DashAbilityClass, 1));
 	}
 }
 
