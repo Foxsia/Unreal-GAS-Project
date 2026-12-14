@@ -29,6 +29,9 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UHealthAttributeSet> HealthSet;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
+	TSubclassOf<UGameplayEffect> DefaultAttributesEffect;
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

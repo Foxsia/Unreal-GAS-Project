@@ -23,6 +23,11 @@ void AEnemyCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	LabAbilitySystemComp->InitAbilityActorInfo(this, this);
+
+	if (DefaultAttributesEffect)
+	{
+		LabAbilitySystemComp->ApplyGameplayEffectToSelf(DefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
+	}
 }
 
 // Called every frame
