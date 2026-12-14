@@ -26,8 +26,8 @@ AFireballProjectile::AFireballProjectile()
 
 	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMovement"));
 	ProjectileMovement->SetUpdatedComponent(CollisionComponent);
-	ProjectileMovement->InitialSpeed = 1500.0f;
-	ProjectileMovement->MaxSpeed = 1500.0f;
+	ProjectileMovement->InitialSpeed = 1300.0f;
+	ProjectileMovement->MaxSpeed = 1300.0f;
 	ProjectileMovement->ProjectileGravityScale = 0.0f;
 	ProjectileMovement->bRotationFollowsVelocity = true;
 

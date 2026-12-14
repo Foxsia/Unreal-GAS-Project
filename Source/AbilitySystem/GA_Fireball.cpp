@@ -32,7 +32,7 @@ void UGA_Fireball::ActivateAbility(const FGameplayAbilitySpecHandle Handle, cons
         return;
     }
 
-    FVector SpawnLocation = Character->GetActorLocation() + Character->GetActorForwardVector() * SpawnDistance;
+    FVector SpawnLocation = Character->GetActorLocation() + Character->GetActorForwardVector() * SpawnDistance + FVector::UpVector * SpawnHeight;
 
     FRotator SpawnRotation = Character->GetActorRotation();
 

@@ -20,7 +20,10 @@ protected:
 	TSubclassOf<AFireballProjectile> ProjectileClass;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
-	float SpawnDistance = 100.0f;
+	float SpawnDistance = 70.0f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
+	float SpawnHeight = 50.0f;
 
 public:
 	void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
