@@ -30,7 +30,7 @@ protected:
 	TObjectPtr<UHealthAttributeSet> HealthSet;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
-	TSubclassOf<UGameplayEffect> DefaultAttributesEffect;
+	TSubclassOf<UGameplayEffect> EnemyDefaultAttributesEffect;
 
 public:	
 	// Called every frame

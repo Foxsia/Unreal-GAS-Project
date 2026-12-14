@@ -30,7 +30,7 @@ void UHealthAttributeSet::PostAttributeChange(const FGameplayAttribute& Attribut
 
 		if (ASC)
 		{
-			AAbilitySystemCharacter* Character = Cast<AAbilitySystemCharacter>(ASC->GetAvatarActor());
+			ACharacter* Character = Cast<ACharacter>(ASC->GetAvatarActor());
 			Character->GetCharacterMovement()->MaxWalkSpeed = NewValue;
 		}
 	}

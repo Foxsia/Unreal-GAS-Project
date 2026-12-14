@@ -24,9 +24,9 @@ void AEnemyCharacter::BeginPlay()
 	Super::BeginPlay();
 	LabAbilitySystemComp->InitAbilityActorInfo(this, this);
 
-	if (DefaultAttributesEffect)
+	if (EnemyDefaultAttributesEffect)
 	{
-		LabAbilitySystemComp->ApplyGameplayEffectToSelf(DefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
+		LabAbilitySystemComp->ApplyGameplayEffectToSelf(EnemyDefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
 	}
 }
 
