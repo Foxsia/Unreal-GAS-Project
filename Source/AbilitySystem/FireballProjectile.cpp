@@ -46,6 +46,13 @@ void AFireballProjectile::OnProjectileHit(UPrimitiveComponent* HitComponent, AAc
 		return;
 	}
 
+	UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OtherActor);
+
+	if (DamageEffectClass && TargetASC)
+	{
+		TargetASC->ApplyGameplayEffectToSelf(DamageEffectClass->GetDefaultObject<UGameplayEffect>(), 1.0f, TargetASC->MakeEffectContext());
+	}
+
 	Destroy();
 }
 
