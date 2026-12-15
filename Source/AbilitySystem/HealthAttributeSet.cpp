@@ -12,6 +12,12 @@ void UHealthAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute
 	{
 		NewValue = FMath::Clamp(NewValue, 0.0f, GetMaxHealth());
 	}
+
+	if (Attribute == GetStaminaAttribute())
+	{
+		NewValue = FMath::Clamp(NewValue, 0.0f, 100.0f);
+	}
+
 	Super::PreAttributeChange(Attribute, NewValue);
 }
 
@@ -22,7 +28,11 @@ void UHealthAttributeSet::PostAttributeChange(const FGameplayAttribute& Attribut
 	if (Attribute == GetHealthAttribute())
 	{
 		OnHealthChanged.Broadcast(this, OldValue, NewValue);
+	} else if(Attribute == GetStaminaAttribute())
+	{
+		OnStaminaChanged.Broadcast(this, OldValue, NewValue);
 	}
+
 
 	if (Attribute == GetMovementSpeedAttribute())
 	{
@@ -43,5 +53,10 @@ void UHealthAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCall
 	if (Data.EvaluatedData.Attribute == GetHealthAttribute())
 	{
 		SetHealth(FMath::Clamp(GetHealth(), 0.0f, GetMaxHealth()));
+	}
+
+	if (Data.EvaluatedData.Attribute == GetStaminaAttribute())
+	{
+		SetStamina(FMath::Clamp(GetStamina(), 0.0f, 100.0f));
 	}
 }
