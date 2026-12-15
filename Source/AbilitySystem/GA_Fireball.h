@@ -7,6 +7,8 @@
 #include "FireballProjectile.h"
 #include "GA_Fireball.generated.h"
 
+class UGameplayEffect;
+
 UCLASS()
 class ABILITYSYSTEM_API UGA_Fireball : public UGameplayAbility
 {
