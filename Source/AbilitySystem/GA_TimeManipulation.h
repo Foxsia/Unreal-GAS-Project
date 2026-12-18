@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Abilities/GameplayAbility.h"
+#include <TimeManipulationComponent.h>
 #include "GA_TimeManipulation.generated.h"
 
 UCLASS()
@@ -14,8 +15,15 @@ class ABILITYSYSTEM_API UGA_TimeManipulation : public UGameplayAbility
 public:
 	UGA_TimeManipulation();
 
+	virtual bool CanActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayTagContainer* SourceTags, const FGameplayTagContainer* TargetTags, FGameplayTagContainer* OptionalRelevantTags) const override;
+
 	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
 
-protected:
+	virtual void OnGiveAbility(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec);
 
+	FGameplayAbilitySpecHandle AbilitySpecHandle;
+
+protected:
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Time Manipulation")
+	UTimeManipulationComponent* TimeManipulationComponent;
 };
