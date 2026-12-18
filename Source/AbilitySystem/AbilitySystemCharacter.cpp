@@ -91,6 +91,15 @@ void AAbilitySystemCharacter::BeginPlay()
 		LabAbilitySystemComp->ApplyGameplayEffectToSelf(DefaultAttributesEffect->GetDefaultObject<UGameplayEffect>(), 1.0f, LabAbilitySystemComp->MakeEffectContext());
 	}
 
+	if (StaminaRegenEffect)
+	{
+		FGameplayEffectContextHandle Context = LabAbilitySystemComp->MakeEffectContext();
+		Context.AddSourceObject(this);
+		FGameplayEffectSpecHandle Spec = LabAbilitySystemComp->MakeOutgoingSpec(StaminaRegenEffect, 1.0f, Context);
+
+		LabAbilitySystemComp->ApplyGameplayEffectSpecToSelf(*Spec.Data.Get());
+	}
+
 	GetCharacterMovement()->MaxWalkSpeed = HealthSet->GetMovementSpeed();
 
 	if (HealAbilityClass)

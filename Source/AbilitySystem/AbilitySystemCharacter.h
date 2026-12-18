@@ -87,6 +87,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
 	TSubclassOf<UGameplayAbility> FireballAbilityClass;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
+	TSubclassOf<UGameplayEffect> StaminaRegenEffect;
+
 protected:
 
 	/** Called for movement input */
