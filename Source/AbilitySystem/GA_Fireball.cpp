@@ -4,6 +4,7 @@
 #include "GA_Fireball.h"
 #include "GameFramework/Character.h"
 #include <Abilities/Tasks/AbilityTask_PlayMontageAndWait.h>
+#include <Abilities/Tasks/AbilityTask_WaitGameplayEvent.h>
 
 UGA_Fireball::UGA_Fireball()
 {
@@ -11,9 +12,13 @@ UGA_Fireball::UGA_Fireball()
 	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::LocalOnly;
 }
 
-void UGA_Fireball::OnMontageCompleted()
+void UGA_Fireball::OnSpawnFireballEvent(FGameplayEventData Payload)
 {
     SpawnFireball();
+}
+
+void UGA_Fireball::OnMontageCompleted()
+{
     EndAbility(CurrentSpecHandle, CurrentActorInfo, CurrentActivationInfo, true, false);
 }
 
@@ -56,24 +61,38 @@ void UGA_Fireball::ActivateAbility(const FGameplayAbilitySpecHandle Handle, cons
         return;
     }
 
-    if (!CastingMontage)
+    UAbilityTask_WaitGameplayEvent* EventTask = UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, SpawnFireballTag, nullptr, true, true);
+
+    if (!EventTask)
+    {
+        EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+        return;
+    }
+
+    EventTask->EventReceived.AddDynamic(this, &UGA_Fireball::OnSpawnFireballEvent);
+
+    EventTask->ReadyForActivation();
+
+    if (CastingMontage)
+    {
+        UAbilityTask_PlayMontageAndWait* MontageTask = UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, CastingMontage);
+
+        if (!MontageTask)
+        {
+            EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+            return;
+        }
+
+        MontageTask->OnCompleted.AddDynamic(this, &UGA_Fireball::OnMontageCompleted);
+        MontageTask->OnInterrupted.AddDynamic(this, &UGA_Fireball::OnMontageInterrupted);
+        MontageTask->OnCancelled.AddDynamic(this, &UGA_Fireball::OnMontageInterrupted);
+
+        MontageTask->ReadyForActivation();
+    }
+    else
     {
         SpawnFireball();
         EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
         return;
     }
-
-    UAbilityTask_PlayMontageAndWait* MontageTask = UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, CastingMontage);
-
-    if (!MontageTask)
-    {
-        EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
-        return;
-    }
-    
-    MontageTask->OnCompleted.AddDynamic(this, &UGA_Fireball::OnMontageCompleted);
-    MontageTask->OnInterrupted.AddDynamic(this, &UGA_Fireball::OnMontageInterrupted);
-    MontageTask->OnCancelled.AddDynamic(this, &UGA_Fireball::OnMontageInterrupted);
-
-    MontageTask->ReadyForActivation();
 }

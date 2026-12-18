@@ -30,6 +30,12 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
 	UAnimMontage* CastingMontage;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Fireball")
+	FGameplayTag SpawnFireballTag;
+
+	UFUNCTION()
+	void OnSpawnFireballEvent(FGameplayEventData Payload);
+
 	UFUNCTION()
 	void OnMontageCompleted();
 
