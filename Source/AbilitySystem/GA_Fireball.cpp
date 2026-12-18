@@ -3,6 +3,7 @@
 
 #include "GA_Fireball.h"
 #include "GameFramework/Character.h"
+#include <Abilities/Tasks/AbilityTask_PlayMontageAndWait.h>
 
 UGA_Fireball::UGA_Fireball()
 {
@@ -10,25 +11,23 @@ UGA_Fireball::UGA_Fireball()
 	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::LocalOnly;
 }
 
-void UGA_Fireball::ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData)
+void UGA_Fireball::OnMontageCompleted()
 {
-    if (!CommitAbility(Handle, ActorInfo, ActivationInfo))
-    {
-        EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
-        return;
-    }
+    SpawnFireball();
+    EndAbility(CurrentSpecHandle, CurrentActorInfo, CurrentActivationInfo, true, false);
+}
 
-    ACharacter* Character = Cast<ACharacter>(ActorInfo->AvatarActor.Get());
+void UGA_Fireball::OnMontageInterrupted()
+{
+    EndAbility(CurrentSpecHandle, CurrentActorInfo, CurrentActivationInfo, true, true);
+}
 
-    if (!Character)
-    {
-        EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
-        return;
-    }
+void UGA_Fireball::SpawnFireball()
+{
+    ACharacter* Character = Cast<ACharacter>(GetAvatarActorFromActorInfo());
 
-    if (!ProjectileClass)
+    if (!Character || !ProjectileClass)
     {
-        EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
         return;
     }
 
@@ -43,13 +42,38 @@ void UGA_Fireball::ActivateAbility(const FGameplayAbilitySpecHandle Handle, cons
 
     AFireballProjectile* Projectile = GetWorld()->SpawnActor<AFireballProjectile>(ProjectileClass, SpawnLocation, SpawnRotation, SpawnParams);
 
-    if (!Projectile)
+    if (Projectile)
+    {
+        Projectile->IgnoreOwnerCollision(Character);
+    }
+}
+
+void UGA_Fireball::ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData)
+{
+    if (!CommitAbility(Handle, ActorInfo, ActivationInfo))
     {
         EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
         return;
     }
 
-    Projectile->IgnoreOwnerCollision(Character);
+    if (!CastingMontage)
+    {
+        SpawnFireball();
+        EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
+        return;
+    }
 
-    EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
+    UAbilityTask_PlayMontageAndWait* MontageTask = UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, CastingMontage);
+
+    if (!MontageTask)
+    {
+        EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+        return;
+    }
+    
+    MontageTask->OnCompleted.AddDynamic(this, &UGA_Fireball::OnMontageCompleted);
+    MontageTask->OnInterrupted.AddDynamic(this, &UGA_Fireball::OnMontageInterrupted);
+    MontageTask->OnCancelled.AddDynamic(this, &UGA_Fireball::OnMontageInterrupted);
+
+    MontageTask->ReadyForActivation();
 }

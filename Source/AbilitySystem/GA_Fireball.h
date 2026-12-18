@@ -27,6 +27,16 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
 	float SpawnHeight = 50.0f;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fireball")
+	UAnimMontage* CastingMontage;
+
+	UFUNCTION()
+	void OnMontageCompleted();
+
+	UFUNCTION()
+	void OnMontageInterrupted();
+
+	void SpawnFireball();
 public:
 	void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
 };
