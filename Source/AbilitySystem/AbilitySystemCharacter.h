@@ -9,6 +9,7 @@
 #include "HealthAttributeSet.h"
 #include "AbilitySystemInterface.h"
 #include "LabAbilitySystemComponent.h"
+#include <TimeManipulationComponent.h>
 #include "AbilitySystemCharacter.generated.h"
 
 class USpringArmComponent;
@@ -60,6 +61,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Abilities")
 	TObjectPtr<ULabAbilitySystemComponent> LabAbilitySystemComp;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UTimeManipulationComponent* TimeManipulationComponent;
+
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
 protected:
@@ -86,6 +90,9 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
 	TSubclassOf<UGameplayAbility> FireballAbilityClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
+	TSubclassOf<UGameplayAbility> TimeManipulationClass;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Abilities")
 	TSubclassOf<UGameplayEffect> StaminaRegenEffect;

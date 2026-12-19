@@ -23,6 +23,9 @@ public:
 
 	FGameplayAbilitySpecHandle AbilitySpecHandle;
 
+	UFUNCTION(BlueprintCallable)
+	void StopTimeManipulation();
+
 protected:
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Time Manipulation")
 	UTimeManipulationComponent* TimeManipulationComponent;

@@ -24,7 +24,7 @@ public:
 	float MaxControlTime = 5.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Time Manipulation")
-	float ResourceCostPerSecond = 1.0f;
+	TSubclassOf<UGameplayEffect> StaminaCostEffect;
 
 	UFUNCTION(BlueprintCallable, Category = "Time Manipulation")
 	void StartTimeControl(UGameplayAbility* Ability);

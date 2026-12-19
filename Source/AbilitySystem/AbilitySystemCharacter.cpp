@@ -49,6 +49,8 @@ AAbilitySystemCharacter::AAbilitySystemCharacter()
 	LabAbilitySystemComp = CreateDefaultSubobject<ULabAbilitySystemComponent>(TEXT("AbilitySystem"));
 	HealthSet = CreateDefaultSubobject<UHealthAttributeSet>(TEXT("HealthSet"));
 
+	TimeManipulationComponent = CreateDefaultSubobject<UTimeManipulationComponent >(TEXT("TimeManipulationComponent"));
+
 	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
 }
@@ -120,6 +122,11 @@ void AAbilitySystemCharacter::BeginPlay()
 	if (FireballAbilityClass)
 	{
 		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(FireballAbilityClass, 1));
+	}
+
+	if (TimeManipulationClass)
+	{
+		LabAbilitySystemComp->GiveAbility(FGameplayAbilitySpec(TimeManipulationClass, 1));
 	}
 }
 

@@ -5,16 +5,12 @@
 
 UGA_TimeManipulation::UGA_TimeManipulation()
 {
+	InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
 }
 
 bool UGA_TimeManipulation::CanActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayTagContainer* SourceTags, const FGameplayTagContainer* TargetTags, FGameplayTagContainer* OptionalRelevantTags) const
 {
 	if (!Super::CanActivateAbility(Handle, ActorInfo, SourceTags, TargetTags, OptionalRelevantTags))
-	{
-		return false;
-	}
-
-	if (TimeManipulationComponent && TimeManipulationComponent->IsActive())
 	{
 		return false;
 	}
@@ -29,16 +25,34 @@ void UGA_TimeManipulation::ActivateAbility(const FGameplayAbilitySpecHandle Hand
 	AActor* OwningActor = GetOwningActorFromActorInfo();
 	TimeManipulationComponent = OwningActor ? OwningActor->FindComponentByClass<UTimeManipulationComponent>() : nullptr;
 
-	if (TimeManipulationComponent)
+	if (!TimeManipulationComponent)
 	{
-		TimeManipulationComponent->StartTimeControl(this);
+		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+		return;
 	}
 
-	EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
+	if (TimeManipulationComponent->IsControllingTime())
+	{
+		TimeManipulationComponent->StopTimeControl();
+		return;
+	}
+
+	if (!CommitAbility(Handle, ActorInfo, ActivationInfo))
+	{
+		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+		return;
+	}
+	
+	TimeManipulationComponent->StartTimeControl(this);
 }
 
 void UGA_TimeManipulation::OnGiveAbility(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec)
 {
 	Super::OnGiveAbility(ActorInfo, Spec);
 	AbilitySpecHandle = Spec.Handle;
+}
+
+void UGA_TimeManipulation::StopTimeManipulation()
+{
+	EndAbility(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo(), GetCurrentActivationInfo(), true, false);
 }
