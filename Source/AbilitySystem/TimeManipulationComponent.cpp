@@ -96,13 +96,25 @@ void UTimeManipulationComponent::TickComponent(float DeltaTime, ELevelTick TickT
 
 void UTimeManipulationComponent::ApplyTimeControlEffectsToWorld()
 {
+	AActor* Player = GetOwner();
+	
 	if (bIsControlling)
 	{
 		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), TimeDilationFactor);
+
+		if (Player)
+		{
+			Player->CustomTimeDilation = 1.0f / TimeDilationFactor;
+		}
 	}
 	else
 	{
 		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.0f);
+
+		if (Player)
+		{
+			Player->CustomTimeDilation = 1.0f;
+		}
 	}
 }
 
